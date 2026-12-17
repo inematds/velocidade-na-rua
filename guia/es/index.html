@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocidade na Rua: mira a cuántos km/h pasan los autos por tu calle</title>
+<meta name="description" content="¿Los autos pasan volando por tu calle y solo tienes tu palabra? Con un video grabado con el celular fijo y una medición en el suelo, puedes ver a cuántos km/h pasa cada auto, con su margen de error.">
+<meta property="og:title" content="Velocidade na Rua: mira a cuántos km/h pasan los autos por tu calle">
+<meta property="og:description" content="Un video grabado con el celular fijo, una cinta métrica y el margen de error. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/velocidade-na-rua/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/velocidade-na-rua/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/velocidade-na-rua/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/velocidade-na-rua/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.vr{display:block;width:100%;height:auto}
+.vr text{font:700 15px Sora,sans-serif;fill:var(--txt)}
+.vr .asf{fill:#3f3f49}.vr .eixo{stroke:#fff;stroke-width:2;stroke-dasharray:9 9;opacity:.55}
+.vr .lin{stroke:#FACC15;stroke-width:4;fill:none}.vr .tre{stroke:#38bdf8;stroke-width:3;stroke-dasharray:6 4}.vr .pt{fill:#38bdf8}
+.vr .cx{fill:#38bdf8}.vr text.esc{fill:#0c0c10}
+.vr .carro{fill:#ef4444}.vr .vid{fill:#1d2733}.vr text.rel{font-size:22px}
+.scan .pos[data-at]{opacity:0}.scan .pos.on{opacity:0}.scan .pos.cur{opacity:1}
+.scan .pos:nth-of-type(4).on{opacity:1}
+.conta{margin:12px 0 0;text-align:center;font:600 1rem Sora,sans-serif}.conta b{color:var(--amb-t,var(--amb))}
+.fx{display:grid;grid-template-columns:72px 1fr 62px;gap:10px;align-items:center;margin:16px 0}.fx.cab{margin:0}
+.fx .fn,.fx .fr{font:700 .88rem Sora,sans-serif}.fx .tr{position:relative;height:30px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.fx .tr.lim{background:none;border:0;height:22px}.fx .lim em{position:absolute;transform:translateX(-50%);font:600 .8rem Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.fx .tr i{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--txt)}.fx .tr b{position:absolute;top:5px;bottom:5px;border-radius:5px}
+.fx .ok{background:#10B981}.fx .no{background:#EF4444}.fx .du{background:#FACC15}
+.provas{margin-top:26px}.provas figure{margin:0}.provas video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#000}
+.provas figcaption{margin-top:10px;color:var(--mut);font-size:.93rem}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🚗 Velocidade na Rua</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">3 elementos</a><a href="#importantes">Preguntas clave</a><a href="#contagem">Conteo</a><a href="#comecar">En la práctica</a><a href="#prova">Resultados</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a class="on" aria-current="true" href="./">ES</a><a href="../en/">EN</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Velocidade na Rua</span> <span class="esp">la velocidad de cada auto en km/h a partir de un video</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">¿Autos volando en tu calle?</span> <span class="l">Graba y mide entre dos puntos.</span> <span class="l">Mira a cuántos km/h va cada uno.</span></span>
+</h1>
+<p class="lead">Sin cifras, tu reclamo queda solo en tu palabra. Graba la calle con el celular fijo y mide la distancia entre dos puntos. Velocidade na Rua te muestra a cuántos km/h pasó cada auto y cuánto puede variar esa cifra.</p>
+</div>
+<figure class="f2"><img alt="Banner de Velocidade na Rua: un auto cruza una línea amarilla en el asfalto" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la solicitud y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver cómo se hace el cálculo</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Funciona en tu computadora y el video se queda ahí.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas un celular fijo y una cinta métrica.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En calles simuladas, las velocidades reales de los 48 autos medidos quedaron dentro del margen de error.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Celular en un trípode grabando los autos de una calle residencial" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres demostrar con cifras que los autos pasan rápido por tu calle.</strong> Este programa gratuito hace el cálculo a partir de tu video con tres elementos:</p>
+<ul class="tres-j">
+<li>dos líneas en el suelo y la distancia real entre ellas;</li>
+<li>el tiempo que tarda cada auto en ir de una línea a la otra;</li>
+<li>el margen de error junto a cada velocidad.</li>
+</ul>
+<p class="mut">No es un radar oficial ni sirve para multar a nadie. Te sirve para conocer tu calle y hablar del problema con cifras.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Mujer en la entrada de su casa, con la calle al fondo" class="quem-img" height="507" loading="lazy" src="../assets/quem-rua.jpg" width="760"/>
+<h3>Los autos van rápido por tu calle</h3>
+<p>Todos los días alguien pasa volando y ya te cansaste de reclamar. Ahora puedes saber cuántos superan el límite y por cuánto.</p>
+<p class="usa">Usa el video con las velocidades marcadas</p></article>
+<article class="pub"><img alt="Padre con la mochila de su hijo en la acera cerca de la escuela" class="quem-img" height="507" loading="lazy" src="../assets/quem-escola.jpg" width="760"/>
+<h3>Hay niños en el camino</h3>
+<p>La calle de la escuela, del parque, de la guardería. Quieres saber a qué hora pasan más rápido los autos, sin depender de impresiones.</p>
+<p class="usa">Usa la hoja de cálculo y graba un video por horario</p></article>
+<article class="pub"><img alt="Representante del barrio con una carpeta de papeles" class="quem-img" height="507" loading="lazy" src="../assets/quem-pedido.jpg" width="760"/>
+<h3>Vas a pedir una solución</h3>
+<p>Un reductor de velocidad, un cruce peatonal, una señal. Lleva al municipio o a la asociación vecinal una tabla con el margen de error y pide una medición oficial.</p>
+<p class="usa">Usa el gráfico y la hoja de cálculo</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Velocidade na Rua en seis tarjetas: celular fijo, dos líneas en el suelo, distancia con cinta métrica, tiempo de cada auto, margen de error, hoja de cálculo y gráfico" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del video a la cifra en 4 pasos</h2>
+<p class="sub">Tú haces los dos primeros. El programa se encarga de los otros dos.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Graba con el celular fijo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Apoya el celular en un lugar firme y alto, como una ventana o un muro, desde donde se vea el asfalto. Graba sin mover el celular y sin usar cámara lenta.</p></div>
+<p class="porque"><span>Por qué</span> El programa detecta los autos por lo que se mueve en la imagen. Si la cámara se mueve, todo parece moverse.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Mide la distancia entre dos puntos del suelo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Elige dos referencias que aparezcan en el video, como un poste y un portón. Mide la distancia entre ellas desde la acera con una cinta métrica, sin pisar la calle. Después haz clic en los dos puntos de la imagen.</p></div>
+<p class="porque"><span>Por qué</span> La velocidad es la distancia dividida por el tiempo. El tiempo está en el video y tú aportas la distancia.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>El programa sigue a cada auto</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Sigue el borde del auto más cercano al suelo, cuadro por cuadro, y anota el instante en que cruza cada línea.</p></div>
+<p class="porque"><span>Por qué</span> Un auto a 72 km/h recorre 20 metros en un segundo. Por eso se calcula el instante del cruce incluso si ocurre entre dos cuadros del video.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>El programa muestra la velocidad y el margen</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Entrega el video con la velocidad marcada en cada auto, una hoja de cálculo y un gráfico.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Revisa el margen antes de sacar conclusiones.</p></div>
+<p class="porque"><span>Por qué</span> Una cifra sola puede parecer exacta. El margen te ayuda a saber qué puedes afirmar.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 3 elementos del cálculo</p>
+<h2>Distancia, tiempo y margen</h2>
+<p class="sub">Las cifras de abajo vienen de nuestra calle simulada, donde se conoce la velocidad real de cada auto.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Dos líneas y una cinta métrica</span><button data-btn="" type="button">Pausar</button></div>
+<svg class="vr" viewBox="0 0 300 210" role="img" aria-label="Calle en perspectiva con la línea A al fondo, la línea B más cerca y 30 metros entre ellas"><path class="asf" d="M128 20h44l108 180H20z"/><path class="eixo" d="M150 24v172"/>
+<g data-at="1"><path class="lin" d="M112 46h76"/><text x="94" y="51">A</text></g>
+<g data-at="2"><path class="lin" d="M59 134h182"/><text x="40" y="140">B</text></g>
+<g data-at="3"><path class="tre" d="M200 46l58 88"/><circle class="pt" cx="200" cy="46" r="4"/><circle class="pt" cx="258" cy="134" r="4"/></g>
+<g data-at="4"><rect class="cx" x="228" y="66" width="62" height="28" rx="7"/><text class="esc" x="259" y="85" text-anchor="middle">30 m</text></g></svg></div>
+<div class="jl-txt">
+<p class="num">Elemento 1</p>
+<h3>La distancia</h3>
+<p class="bom">Es la única medida que tú aportas y la más importante.</p>
+<p>Marca la línea A y la línea B en la imagen e indica cuántos metros hay entre ellas en el suelo. En la calle simulada son 30 metros.</p>
+<p class="analogia">Es como medir con una regla mal graduada. Todas las medidas salen mal y nada te avisa.</p>
+<ul class="chips"><li>medida con cinta métrica</li><li>desde la acera</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>El cronómetro entre A y B</span><button data-btn="" type="button">Pausar</button></div>
+<svg class="vr" viewBox="0 0 300 210" role="img" aria-label="Un auto va de la línea A a la línea B en un segundo y medio: 30 metros en 1,5 segundos equivalen a 72 kilómetros por hora"><path class="asf" d="M128 20h44l108 180H20z"/><path class="eixo" d="M150 24v172"/>
+<path class="lin" d="M112 46h76M59 134h182"/><g data-at="1" class="pos"><rect class="carro" x="131.0" y="34.8" width="14" height="11.200000000000001" rx="2.24"/><rect class="vid" x="133.24" y="36.2" width="9.520000000000001" height="3.64" rx="2"/></g><g data-at="2" class="pos"><rect class="carro" x="124.0" y="48.0" width="20" height="16.0" rx="3.2"/><rect class="vid" x="127.2" y="50.0" width="13.600000000000001" height="5.2" rx="2"/></g><g data-at="3" class="pos"><rect class="carro" x="111.5" y="66.8" width="29" height="23.200000000000003" rx="4.64"/><rect class="vid" x="116.14" y="69.7" width="19.720000000000002" height="7.54" rx="2"/></g><g data-at="4" class="pos"><rect class="carro" x="91.0" y="98.8" width="44" height="35.2" rx="7.04"/><rect class="vid" x="98.03999999999999" y="103.2" width="29.92" height="11.440000000000001" rx="2"/></g>
+<g data-at="1" class="pos"><text class="rel" x="286" y="36" text-anchor="end">0,0 s</text></g><g data-at="2" class="pos"><text class="rel" x="286" y="36" text-anchor="end">0,5 s</text></g><g data-at="3" class="pos"><text class="rel" x="286" y="36" text-anchor="end">1,0 s</text></g>
+<g data-at="4"><text class="rel" x="286" y="36" text-anchor="end">1,5 s</text></g></svg>
+<p class="conta" data-at="5">30 m en 1,5 s = <b>72 km/h</b></p></div>
+<div class="jl-txt">
+<p class="num">Elemento 2</p>
+<h3>El tiempo</h3>
+<p class="bom">El video ya funciona como cronómetro.</p>
+<p>El programa registra cuándo cruza el auto la línea A y cuándo cruza la línea B. Treinta metros en un segundo y medio equivalen a 72 km/h.</p>
+<p class="analogia">Es como el cronómetro de una carrera de cien metros. Arranca en la salida y se detiene en la meta.</p>
+<ul class="chips"><li>funciona en ambos sentidos de la calle</li><li>un tiempo por auto</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>El margen frente al límite de 50</span><button data-btn="" type="button">Pausar</button></div>
+<div class="fx cab"><span class="fn"></span><div class="tr lim"><em style="left:40%">límite 50</em></div><span class="fr"></span></div>
+<div class="fx" data-at="1"><span class="fn">38 km/h</span><div class="tr"><i style="left:40.0%"></i><b class="ok" style="left:13.2%;width:5.0%"></b></div><span class="fr">dentro</span></div>
+<div class="fx" data-at="2"><span class="fn">72 km/h</span><div class="tr"><i style="left:40.0%"></i><b class="no" style="left:78.8%;width:9.8%"></b></div><span class="fr">por encima</span></div>
+<div class="fx" data-at="3"><span class="fn">52 km/h</span><div class="tr"><i style="left:40.0%"></i><b class="du" style="left:39.8%;width:6.8%"></b></div><span class="fr">incierto</span></div>
+<p class="conta" data-at="4">La tercera barra toca el límite. El resultado es <b>incierto</b>.</p></div>
+<div class="jl-txt">
+<p class="num">Elemento 3</p>
+<h3>El margen de error</h3>
+<p class="bom">Te indica qué puedes afirmar.</p>
+<p>Cada velocidad tiene un intervalo con el valor mínimo y el máximo posibles. El programa solo indica “por encima del límite” cuando todo el intervalo lo supera. Si lo toca, indica “incierto”.</p>
+<p class="analogia">Es como una encuesta electoral con dos puntos de margen hacia arriba o hacia abajo. Si hay empate dentro del margen, es un empate.</p>
+<ul class="chips"><li>por encima</li><li>dentro</li><li>incierto</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Distancia</th><th>Tiempo</th><th>Margen</th></tr></thead>
+<tbody>
+<tr><th>De dónde sale</th><td>la mides con la cinta métrica</td><td>del video</td><td>lo calcula el programa</td></tr>
+<tr><th>Qué altera el resultado</th><td>adivinar la distancia</td><td>una cámara que se mueve o graba en cámara lenta</td><td>atribuirle a tu medición más precisión de la que tiene</td></tr>
+<tr><th>¿El programa se da cuenta?</th><td>no</td><td>en parte, descarta trayectorias anómalas</td><td>no, confía en el dato que le diste</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas clave</p>
+<h2>Tres preguntas antes de confiar en la cifra</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Y si adivino la distancia?</h3>
+<p class="sub">La velocidad queda mal en la misma proporción y nada en la pantalla te avisa.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Manos midiendo la acera con una cinta métrica" height="507" loading="lazy" src="../assets/q-distancia.jpg" width="760"/></figure>
+<div class="bloco"><h3>El mismo auto, dos resultados</h3><p>En la simulación, el programa registró 83,5 para un auto que iba a 84 km/h. En el mismo video, redujimos a la mitad la distancia ingresada y el resultado bajó a 41,8. Con un límite de 50, pasó de “por encima” a “dentro”.</p><p class="medido">Por eso el programa te pide que indiques cuánto puede desviarse tu medición.</p></div>
+</div>
+<p class="analogia"><b>Un ejemplo cotidiano.</b> Si te pesas con un pie en el suelo, la báscula igual muestra una cifra precisa, aunque tu peso sea otro.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Y si dos autos pasan juntos?</h3>
+<p class="sub">A veces un auto tapa al otro y los dos se ven como una sola mancha en la imagen.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Dos autos muy juntos vistos desde arriba" height="507" loading="lazy" src="../assets/q-juntos.jpg" width="760"/></figure>
+<div class="bloco"><h3>Descarta las trayectorias dudosas</h3><p>Si la trayectoria de un auto resulta extraña, el programa lo descarta sin asignarle una velocidad y lo suma al conteo de descartados. También pierde de vista algunos autos, como uno gris que se confunde con el asfalto gris.</p><p class="medido">En calles simuladas pasaron 58 autos. El programa midió 48, descartó 3 y no pudo seguir a 7.</p></div>
+</div>
+<p class="analogia"><b>Un ejemplo cotidiano.</b> Si el árbitro no vio la jugada, debería dejar seguir el juego. Es preferible omitir un auto si su velocidad es dudosa.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Puedo grabar la calle?</h3>
+<p class="sub">Encuadra el asfalto y deja a las personas fuera de la toma. Las placas y los rostros pueden identificar a alguien, y ahí entra en juego la ley brasileña de protección de datos, la LGPD.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Cámara en un trípode apuntando al asfalto" height="507" loading="lazy" src="../assets/q-privacidade.jpg" width="760"/></figure>
+<div class="bloco"><h3>Tres precauciones</h3><ul class="lista sim"><li><div><strong>Apunta hacia abajo.</strong><span>Con que se vean las llantas, es suficiente.</span></div></li><li><div><strong>Guarda la hoja de cálculo y borra el video.</strong><span>La hoja de cálculo solo contiene cifras, sin placas ni rostros.</span></div></li><li><div><strong>No publiques videos con placas legibles.</strong><span>Si tienes dudas sobre tu caso, consulta a un abogado.</span></div></li></ul></div>
+</div>
+<p class="analogia"><b>Un ejemplo cotidiano.</b> Puedes contar cuántas personas entran a una tienda sin anotar sus nombres.</p>
+</div>
+</div></section>
+
+<section id="contagem"><div class="wrap">
+<p class="kicker">También cuenta vehículos</p>
+<h2>Cuántos pasan, en qué sentido y de qué tamaño son</h2>
+<p class="sub">El programa cuenta cada vehículo que cruza una línea en la calle, distingue los dos sentidos e indica si es pequeño o grande.</p>
+<div class="duas">
+<figure class="q-img"><img alt="Informe con totales por sentido y tamaño, gráfico por intervalos de tiempo y fotos con desenfoque de cada vehículo que pasa" height="917" loading="lazy" src="../assets/contagem.jpg" width="1100"/></figure>
+<div class="bloco"><h3>Un informe que se abre en el navegador</h3><ul class="lista sim"><li><div><strong>Total por sentido y por intervalo.</strong><span>La hoja de cálculo registra la hora, el sentido y el tamaño de cada vehículo que pasa, además de los km/h si cruzó las dos líneas.</span></div></li><li><div><strong>Una foto pequeña de cada vehículo que pasa.</strong><span>El programa difumina la zona de la placa, guarda la foto en tu computadora y la borra automáticamente después de 7 días.</span></div></li><li><div><strong>Clasificación por tamaño.</strong><span>La categoría depende del tamaño aparente. Para distinguir entre motos, autos, camiones y autobuses necesitas un detector de IA opcional que se instala por separado.</span></div></li></ul><p class="medido">En la calle simulada pasaron 9 vehículos. El programa contó 8, identificó correctamente su sentido y marcó los 2 autobuses como grandes. Perdió de vista a 1.</p></div>
+</div>
+</div></section>
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Qué necesitas y qué límites tiene el programa</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un celular y un apoyo firme.</strong><span>Un video normal, grabado de día y con la cámara fija.</span></div></li>
+<li><div><strong>Una cinta métrica.</strong><span>Cuanto mayor sea la distancia entre las marcas, menor será el error. En la simulación usamos 30 metros.</span></div></li>
+<li><div><strong>Una computadora común.</strong><span>El programa está hecho en Python, un lenguaje gratuito. Tu IA puede instalarlo con tu permiso. Lo probamos en Linux el 16/12/2026.</span></div></li>
+<li><div><strong>Claude Code o Codex para simplificar la instalación.</strong><span>Son herramientas de IA que modifican archivos y ejecutan programas en tu computadora con tu permiso. El acceso a estas herramientas se paga por separado. El programa es gratis y funciona por su cuenta.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Límites del programa</h3>
+<ul class="lista">
+<li><div><strong>Las mediciones carecen de validez para imponer multas o como prueba oficial.</strong><span>Los radares oficiales requieren la aprobación y la verificación de la autoridad competente.</span></div></li>
+<li><div><strong>Puede dejar autos sin medir.</strong><span>La oscuridad, la lluvia, los autos grises y el tráfico detenido dificultan la medición.</span></div></li>
+<li><div><strong>El programa omite la identificación de placas y personas.</strong><span>Está diseñado así a propósito.</span></div></li>
+<li><div><strong>Depende de la distancia que ingreses.</strong><span>Una distancia incorrecta da una velocidad incorrecta.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta solicitud en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la solicitud. La IA lee el proyecto, te explica qué hace y te muestra cómo funciona en la calle simulada.</p></li>
+<li><p>Graba tu calle, mide la distancia entre los dos puntos y pídele a la IA que ejecute el programa con tu video.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la solicitud</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/velocidade-na-rua (empieza por README.es.md). Explícame en palabras sencillas qué mide, cómo lo mide y qué no garantiza. No instales nada sin mi permiso. Cuando te dé permiso, descarga el proyecto en una carpeta mía, instala lo que requiere, ejecuta las pruebas, genera la calle simulada y muéstrame el video con las velocidades medidas junto a las velocidades reales. Después ayúdame con mi video, paso a paso. Comprueba que la cámara esté fija, dime qué dos puntos del suelo debo marcar y pregúntame qué distancia medí con la cinta métrica y cuánto puede desviarse esa medición. Solo entonces mide las velocidades. Si no he medido la distancia, no la adivines y avísame que el resultado es solo una estimación. Al final, explícame qué autos quedaron por encima del límite, cuáles quedaron dentro y en cuáles el resultado fue incierto. Dime qué conclusiones puedo sacar y cuáles no.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entenderlo, sin instalar nada?</h3><p class="mut">Mira <a href="#jeitos">los tres elementos del cálculo</a> y <a href="#prova">qué medimos</a>.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">Tu IA descarga e instala el programa desde el repositorio <a href="https://github.com/inematds/velocidade-na-rua" target="_blank" rel="noopener">github.com/inematds/velocidade-na-rua</a>. El proyecto se distribuye sin instalador.</p></div>
+<div class="bloco"><h3>¿Buscas los detalles técnicos?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/velocidade-na-rua/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para construirlo desde cero, consulta el <a href="https://github.com/inematds/velocidade-na-rua/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video"><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+<!-- VIDEOS:INICIO -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Resultados</p>
+<h2>Comparamos las mediciones con velocidades conocidas</h2>
+<p class="sub">Creamos calles simuladas en 3D, asignamos al azar la velocidad de cada auto y la comparamos con lo que midió el programa. El programa solo recibió el video.</p>
+<div class="numeros">
+<div class="numero"><b>48 de 48</b><span>autos medidos tuvieron su velocidad real dentro del margen de error, en seis calles elegidas al azar, el 16/12/2026.</span></div>
+<div class="numero"><b>0,64 km/h</b><span>fue el mayor error entre esos autos, con velocidades de 25 a 95 km/h y una distancia exacta.</span></div>
+<div class="numero"><b>48 de 58</b><span>autos que pasaron se pudieron medir. El programa descartó al resto o no pudo seguirlos.</span></div>
+<div class="numero"><b>83,5 → 41,8</b><span>para el mismo auto y el mismo video al reducir a la mitad la distancia ingresada.</span></div>
+</div>
+<div class="duas provas">
+<figure><video controls loop muted playsinline preload="none" poster="../assets/demo-simulacao.jpg" src="../assets/demo-simulacao.mp4" width="960" height="540" aria-label="Simulación: los autos cruzan las líneas A y B y se muestra su velocidad"></video><figcaption><strong>Simulación.</strong> Como se conoce la velocidad real, se pueden verificar las mediciones.</figcaption></figure>
+<figure><video controls loop muted playsinline preload="none" poster="../assets/demo-real.jpg" src="../assets/demo-real.mp4" width="768" height="432" aria-label="Video real de un estacionamiento: seguimiento de cuatro autos con velocidad estimada"></video><figcaption><strong>Video real con velocidades estimadas.</strong> Cuatro autos en un estacionamiento, entre 10 y 17 km/h. Para la distancia usamos como referencia la longitud de un auto, ya que nadie midió en el lugar. Video de <a href="https://github.com/intel-iot-devkit/sample-videos" target="_blank" rel="noopener">Intel, sample-videos</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> y nuestras anotaciones.</figcaption></figure>
+</div>
+<p class="sub" style="font-size:.93rem">En una calle simulada hay menos elementos que dificulten la medición. En tu calle el error puede ser mayor y casi siempre se debe a la medición de la distancia.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pega la solicitud en tu IA y ella instala y ejecuta el programa con tu permiso. Tu parte es grabar y medir.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El programa es gratis y funciona en tu computadora. Si usas Claude Code o Codex para instalarlo, se aplica el plan que ya tengas en ese servicio.</p></details>
+<details><summary>¿Mi video se sube a internet?</summary><p>El programa no envía nada. Si le pides a tu IA que mire la imagen, recibirá lo que le muestres.</p></details>
+<details><summary>¿Puedo usar la cámara de seguridad de mi casa?</summary><p>Sí, si está fija y se ve el asfalto. Algunas cámaras se saltan cuadros o ajustan el brillo. Antes de confiar en el resultado, compáralo con la velocidad conocida de un auto.</p></details>
+<details><summary>¿Cómo lo pruebo en mi calle?</summary><p>Pídele a alguien que pase a una velocidad constante y permitida con el GPS del celular activado y compara las dos cifras.</p></details>
+<details><summary>¿Sirve para multar o demandar a alguien?</summary><p>No. Para imponer una multa se necesita un equipo aprobado y operado por la autoridad de tránsito. Tu medición te ayuda a solicitar una medición oficial.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿A cuántos km/h pasan los autos por tu calle?</h2>
+<p>Velocidade na Rua está gratis en inema.club, directamente en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la solicitud y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/velocidade-na-rua/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (playbook)</a> <span aria-hidden="true">·</span> <a href="https://github.com/inematds/velocidade-na-rua" target="_blank" rel="noopener">El proyecto en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Velocidade na Rua · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/velocidade-na-rua" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Solicitud copiada.", "selecione": "Selecciona el texto y cópialo", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='velocidade-na-rua-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
