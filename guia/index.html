@@ -329,6 +329,7 @@
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis. Roda no seu computador, e o vídeo não sai dele.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você precisa de um celular parado e de uma trena.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Em ruas simuladas, os 48 carros medidos ficaram dentro da margem.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Também conta quantos passam em cada sentido, pequenos e grandes, com relatório.</span></li>
 </ul>
 </div>
 <figure class="f1"><img alt="Celular num tripé filmando os carros de uma rua residencial" height="733" src="assets/hero.jpg" width="1100"/></figure>
@@ -501,7 +502,7 @@
 <p class="sub">Uma linha na rua conta cada veículo que a cruza, separa ida e volta, e diz se ele é pequeno ou grande.</p>
 <div class="duas">
 <figure class="q-img"><img alt="Relatório com totais por sentido e porte, gráfico por tempo e fotos borradas de cada passagem" height="917" loading="lazy" src="assets/contagem.jpg" width="1100"/></figure>
-<div class="bloco"><h3>Um relatório que abre no navegador</h3><ul class="lista sim"><li><div><strong>Total por sentido e por intervalo.</strong><span>Uma planilha com cada passagem: hora, sentido, porte e km/h quando ele também cruzou as duas linhas.</span></div></li><li><div><strong>Foto pequena de cada passagem.</strong><span>A parte da placa sai borrada, a foto fica só no seu computador e é apagada sozinha depois de 7 dias.</span></div></li><li><div><strong>Pequeno ou grande, não carro ou ônibus.</strong><span>O porte vem do tamanho aparente. Dizer se é moto, carro, caminhão ou ônibus exige um detector de IA opcional, que não vem instalado.</span></div></li></ul><p class="medido">Na rua simulada passaram 9 veículos: 8 contados, com o sentido certo e os 2 ônibus marcados como grandes; 1 se perdeu.</p></div>
+<div class="bloco"><h3>Um relatório que abre no navegador</h3><ul class="lista sim"><li><div><strong>Total por sentido e por intervalo.</strong><span>Uma planilha com cada passagem: hora, sentido, porte e km/h quando ele também cruzou as duas linhas.</span></div></li><li><div><strong>Foto pequena de cada passagem.</strong><span>A metade de baixo da foto, onde costuma ficar a placa, sai borrada; a foto fica só no seu computador e é apagada sozinha depois de 7 dias.</span></div></li><li><div><strong>Pequeno ou grande, não carro ou ônibus.</strong><span>O porte vem do tamanho aparente. Dizer se é moto, carro, caminhão ou ônibus exige um detector de IA opcional, que não vem instalado.</span></div></li></ul><p class="medido">Na rua simulada passaram 9 veículos: 8 contados, com o sentido certo e os 2 ônibus marcados como grandes; 1 se perdeu.</p></div>
 </div>
 </div></section>
 <section id="precisa"><div class="wrap">
@@ -543,7 +544,7 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/velocidade-na-rua (comece pelo README). Me explique em linguagem simples o que ele mede, como, e o que ele não garante. Não instale nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, instale o que ele pede, rode os testes, gere a rua simulada e me mostre o vídeo com as velocidades ao lado das velocidades verdadeiras. Depois me ajude com o meu vídeo, um passo de cada vez: confira se a câmera está parada, me diga quais dois pontos do chão marcar, me pergunte a distância que eu medi com trena e quanto essa medida pode errar, e só então meça. Se eu não tiver medido a distância, não chute: me avise que o resultado é só uma estimativa. No fim, me explique quais carros ficaram acima, dentro ou incertos, e o que eu posso e o que eu não posso afirmar com isso.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/velocidade-na-rua (comece pelo README). Me explique em linguagem simples o que ele mede, como, e o que ele não garante. Não instale nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, instale o que ele pede, rode os testes, gere a rua simulada e me mostre o vídeo com as velocidades ao lado das velocidades verdadeiras. Se eu quiser, conte também quantos passam em cada sentido e de que porte, e abra o relatório. Depois me ajude com o meu vídeo, um passo de cada vez: confira se a câmera está parada, me diga quais dois pontos do chão marcar, me pergunte a distância que eu medi com trena e quanto essa medida pode errar, e só então meça. Se eu não tiver medido a distância, não chute: me avise que o resultado é só uma estimativa. No fim, me explique quais carros ficaram acima, dentro ou incertos, e o que eu posso e o que eu não posso afirmar com isso.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
@@ -557,6 +558,10 @@
 <p class="kicker">Vídeos</p>
 <h2>Veja o projeto em vídeo</h2>
 <!-- VIDEOS:INICIO -->
+<div class="duas" style="max-width:760px">
+<figure><iframe src="https://www.youtube.com/embed/1otUoY3iDqI" title="Carro correndo na sua rua? Meça com o celular" style="width:100%;aspect-ratio:9/16;border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe><figcaption>Meça a quantos km/h passam na sua rua (34 s)</figcaption></figure>
+<figure><iframe src="https://www.youtube.com/embed/7yzHXX-5awU" title="Mesmo carro: 84 ou 42 km/h?" style="width:100%;aspect-ratio:9/16;border:0;border-radius:12px" loading="lazy" allowfullscreen></iframe><figcaption>Mesmo carro, 84 ou 42 km/h? A distância chutada (44 s)</figcaption></figure>
+</div>
 <!-- VIDEOS:FIM -->
 </div></section>
 

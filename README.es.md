@@ -1,48 +1,39 @@
 # Velocidade na Rua
 
-[![Velocidade na Rua, mide la velocidad de los autos de tu calle con un video](guia/assets/banner-es.jpg)](https://inematds.github.io/velocidade-na-rua/guia/es/)
+[![Velocidade na Rua: mide la velocidad de los carros de tu calle con un video](guia/assets/banner-es.jpg)](https://inematds.github.io/velocidade-na-rua/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## Qué es
 
-Velocidade na Rua es un programa gratuito que muestra a cuántos km/h pasó cada auto en un video grabado con una cámara fija. Sirve
-para quienes viven en una calle donde los autos van rápido y quieren una cifra que puedan mostrar. Graba con el celular fijo y mide
-con una cinta métrica la distancia entre dos puntos del suelo. El programa calcula cuánto tarda cada auto en pasar de un punto al
-otro y entrega el video con marcas, una hoja de cálculo y un gráfico, siempre con el margen de error. También cuenta los vehículos
-que cruzan una línea, por sentido (ida y vuelta) y por tamaño (pequeño y grande), guarda una foto pequeña de cada paso con la placa
-difuminada y genera un informe que se abre en el navegador. No es un radar oficial y no sirve para imponer multas.
+Velocidade na Rua es un programa gratuito que muestra a cuántos km/h pasó cada carro en un video grabado con una cámara fija. Sirve para quienes viven en una calle donde los carros pasan rápido y quieren tener una cifra para mostrar. Grabas con el celular fijo y mides con una cinta métrica la distancia entre dos puntos del suelo. El programa calcula cuánto tarda cada carro en pasar de un punto al otro y genera un video con marcaciones, una hoja de cálculo y un gráfico, siempre con el margen de error. También cuenta los vehículos que cruzan una línea por sentido (ida y vuelta) y por tamaño (pequeño y grande), guarda una foto pequeña de cada paso con la placa difuminada y genera un informe que se abre en el navegador. No es un radar oficial y no sirve para poner multas.
 
 ## 📖 Guía de uso
 
-Consulta la guía completa, sin tecnicismos, en **https://inematds.github.io/velocidade-na-rua/guia/es/**
+Guía completa, sin detalles técnicos: **https://inematds.github.io/velocidade-na-rua/guia/es/**
 
-Para construir el proyecto desde cero, consulta [PLAYBOOK.es.md](PLAYBOOK.es.md).
+Construir desde cero: [PLAYBOOK.es.md](PLAYBOOK.es.md)
+
+Videos: [Mide la velocidad en tu calle](https://www.youtube.com/watch?v=1otUoY3iDqI) · [¿84 o 42 km/h?](https://www.youtube.com/watch?v=7yzHXX-5awU)
 
 ## Para empezar sin programar
 
-Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente.
+Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/velocidade-na-rua (empieza por el README). Explícame en palabras sencillas qué mide, cómo lo mide y qué no garantiza. No instales nada hasta que te diga que sí. Cuando te dé permiso, descarga el proyecto en una carpeta mía, instala lo que necesite, ejecuta las pruebas, genera la calle simulada y muéstrame el video con las velocidades medidas junto a las velocidades reales. Después ayúdame con mi video, un paso a la vez. Verifica que la cámara esté fija, dime qué dos puntos del suelo debo marcar, pregúntame qué distancia medí con la cinta métrica y cuánto podría variar esa medida, y solo entonces mide las velocidades. Si no he medido la distancia, no la inventes. Avísame que el resultado es solo una estimación. Al final, explícame qué autos superaron el límite, cuáles quedaron dentro del límite, en cuáles el resultado fue incierto y qué puedo afirmar con esos datos.
+Lee el repositorio https://github.com/inematds/velocidade-na-rua (empieza por el README). Explícame en palabras sencillas qué mide, cómo lo mide y qué no garantiza. No instales nada hasta que te diga que sí. Cuando te dé el visto bueno, descarga el proyecto en una carpeta mía, instala lo que necesita, ejecuta las pruebas, genera la calle simulada y muéstrame el video con las velocidades medidas junto a las velocidades reales. Si quiero, cuenta también cuántos vehículos pasan en cada sentido y de qué tamaño son, y abre el informe. Después ayúdame con mi video, un paso a la vez: verifica que la cámara esté fija, dime qué dos puntos del suelo marcar, pregúntame qué distancia medí con la cinta métrica y cuánto puede variar esa medición, y solo entonces mide la velocidad. Si no medí la distancia, no inventes un valor: avísame que el resultado es solo una estimación. Al final, explícame qué carros quedaron por encima del límite, cuáles quedaron dentro y en cuáles el resultado es incierto, y qué puedo afirmar y qué no con esos resultados.
 ```
 
 ## Qué no hace
 
-- **No es un radar homologado y no sirve para imponer multas** ni como prueba oficial. Usa la cifra para solicitar una medición oficial.
-- **No lee placas ni identifica personas**, por diseño. La foto de cada paso es pequeña, tiene difuminada la parte inferior (donde
-  está la placa), se guarda solo en tu computadora y se borra automáticamente después de `recortes_dias` (7 por defecto).
-- **No distingue entre autos, motos, camiones y autobuses.** Solo los clasifica como pequeños o grandes según su longitud aparente.
-  Distinguirlos por tipo requiere el detector opcional YOLO, que no viene instalado y no fue aprobado para este proyecto.
-- **No detecta una distancia incorrecta.** Si ingresas la mitad de la distancia, obtendrás la mitad de la velocidad, sin ningún aviso.
-- No mide todos los vehículos. La noche, la lluvia, los autos del color del asfalto, el tráfico detenido y los autos tapados por
-  otros dificultan la medición.
-- El margen incluye el error de tu medición y el del borde del auto. No toma en cuenta el movimiento de la cámara ni el video en
-  cámara lenta.
+- **No es un radar homologado y no sirve para poner multas** ni como prueba oficial. Usa la cifra para solicitar una medición oficial.
+- **No lee placas ni identifica a nadie**, por diseño. La foto de cada paso es pequeña, lleva difuminada la parte inferior (donde está la placa), se guarda solo en tu computadora y se borra automáticamente después de `recortes_dias` (7 días de manera predeterminada).
+- **No distingue entre carros, motos, camiones y autobuses.** Solo clasifica los vehículos como pequeños o grandes según su longitud aparente. Distinguirlos por tipo requiere el detector opcional YOLO, que no viene instalado y no fue aprobado en este proyecto.
+- **No detecta si la distancia es incorrecta.** Si ingresas la mitad de la distancia, obtendrás la mitad de la velocidad sin ningún aviso.
+- No mide todos los vehículos. La noche, la lluvia, los carros del color del asfalto, el tráfico detenido y los carros ocultos dificultan la medición.
+- El margen incluye el error al medir la distancia y al ubicar el borde del carro. Quedan fuera los errores provocados por el movimiento de la cámara o por el video en cámara lenta.
 
-**Privacidad (LGPD).** Las placas y los rostros pueden identificar a una persona y son datos personales. Apunta la cámara al
-asfalto, guarda la hoja de cálculo, borra el video y evita publicar imágenes con placas legibles. Estas son precauciones generales.
-Para orientación jurídica, consulta a un profesional.
+**Privacidad (LGPD).** Las placas y los rostros pueden identificar a una persona y son datos personales. Apunta la cámara al asfalto, guarda la hoja de cálculo, borra el video y evita publicar imágenes con placas legibles. Estas son precauciones generales y no constituyen asesoría legal.
 
 ---
 
@@ -51,7 +42,7 @@ Para orientación jurídica, consulta a un profesional.
 ### Requisitos previos
 
 - Python 3.10 o posterior. Probado en Linux con Python 3.12 el 16/12/2026.
-- `numpy` y `opencv-python-headless`. **El programa funciona sin descargar ni usar modelos de IA.** El costo es cero.
+- `numpy` y `opencv-python-headless`. **No se descarga ni se usa ningún modelo de IA.** Costo cero.
 
 ```bash
 git clone https://github.com/inematds/velocidade-na-rua.git
@@ -60,7 +51,7 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Probar el programa (calle simulada con velocidades de referencia)
+### Verlo en acción (calle simulada con velocidades de referencia)
 
 ```bash
 python -m velocidade.simular --saida exemplos
@@ -68,95 +59,82 @@ python -m velocidade.medir exemplos/simulacao.mp4 --calibracao exemplos/simulaca
 cat exemplos/simulacao.gabarito.json      # as velocidades verdadeiras
 ```
 
-### Medir las velocidades en tu video
+### Medir con tu video
 
 ```bash
 python -m velocidade.calibrar rua.mp4 --saida calibrar.html   # abra no navegador, marque as linhas, baixe calibracao.json
 python -m velocidade.medir rua.mp4 --calibracao calibracao.json --saida saida
 ```
 
-El programa genera `saida/anotado.mp4`, `saida/velocidades.csv` y `saida/grafico.png`. Estos son los campos de `calibracao.json`.
+Se generan `saida/anotado.mp4`, `saida/velocidades.csv` y `saida/grafico.png`. El archivo `calibracao.json` contiene los siguientes campos.
 
-| Campo | Qué es |
+| Campo | Qué significa |
 |---|---|
 | `linha_a`, `linha_b` | dos puntos por línea, expresados como fracciones del fotograma (de 0 a 1) |
-| `distancia_m` | distancia entre las líneas, medida en el suelo, en metros |
-| `erro_distancia_m` | cuánto puede variar tu medición. Es obligatorio |
-| `limite_kmh` | campo opcional que habilita los resultados `acima`, `dentro` e `incerto` |
-| `contato` | borde del auto que se sigue. Admite `baixo` (por defecto), `cima`, `esquerda` o `direita` |
-| `erro_pixel` | incertidumbre en la posición del borde del auto, en píxeles (2 por defecto) |
-| `area_min`, `limiar`, `sombra` | ajustes del tamaño mínimo de la mancha, la sensibilidad y el filtrado de sombras |
+| `distancia_m` | distancia en metros entre las líneas, medida en el suelo |
+| `erro_distancia_m` | cuánto puede variar tu medición (obligatorio) |
+| `limite_kmh` | valor opcional que habilita los resultados `acima`, `dentro` e `incerto` |
+| `contato` | borde del carro que se sigue, ya sea `baixo` (predeterminado), `cima`, `esquerda` o `direita` |
+| `erro_pixel` | incertidumbre de la posición del borde del carro, en píxeles (2 de manera predeterminada) |
+| `area_min`, `limiar`, `sombra` | ajustes finos del área mínima de detección, la sensibilidad y el filtrado de sombras |
 | `origem_distancia` | texto libre que aparece en el informe |
 
 Si la calle se ve de lado, usa líneas verticales y `"contato": "direita"` o `"esquerda"`.
 
 ### Cómo funciona por dentro
 
-1. **Detectar.** Se corrigen las variaciones de la exposición automática de la cámara y luego se aplica la sustracción de fondo
-   (OpenCV MOG2).
-2. **Seguir.** Cada mancha se asocia con la trayectoria cuya posición predicha queda más cerca. Se sigue el borde junto al suelo.
-3. **Cruzar.** Se ajusta una recta con hasta 6 fotogramas para obtener el instante del cruce con precisión de una fracción de
-   fotograma, según el tiempo del video.
-4. **Calcular.** `km/h = distancia ÷ tiempo × 3,6`. El margen se calcula para el peor caso al combinar el error de la distancia
-   con el de la posición del borde del auto.
-5. **Descartar.** En perspectiva, un auto que avanza a velocidad constante describe la curva `(a·t + b) ÷ (c·t + 1)`. Si la
-   trayectoria se aparta de la curva, puede haber dos autos juntos, uno tapado o un frenado brusco. En ese caso se omite la velocidad.
+1. **Detectar.** Se corrige primero el efecto de la exposición automática de la cámara y luego se aplica la sustracción de fondo (OpenCV MOG2).
+2. **Seguir.** Cada región detectada se asocia con la trayectoria cuya posición prevista está más cerca. Se sigue el punto del borde más próximo al suelo.
+3. **Cruzar.** Se ajusta una recta a partir de hasta 6 fotogramas para calcular el instante del cruce con precisión de una fracción de fotograma, según el reloj del video.
+4. **Calcular.** `km/h = distancia ÷ tiempo × 3,6`. El margen refleja el peor caso al considerar el error de la distancia y el del borde del carro.
+5. **Descartar.** En perspectiva, un carro que avanza a velocidad constante describe la curva `(a·t + b) ÷ (c·t + 1)`. Una trayectoria que se aparta de la curva puede corresponder a dos carros juntos, uno oculto o un frenado fuerte. En ese caso, se descarta la medición.
 
 ### Qué se midió (16/12/2026)
 
-`python -m velocidade.provar` genera al azar calles simuladas en 3D y compara las mediciones con la velocidad real. El resultado
-está en [`exemplos/prova.json`](exemplos/prova.json).
+`python -m velocidade.provar` genera calles simuladas en 3D al azar y compara las mediciones con la velocidad real. El resultado está en
+[`exemplos/prova.json`](exemplos/prova.json):
 
-| Medición | Resultado |
+| Medida | Resultado |
 |---|---|
-| Autos que pasaron en 6 calles | 58 |
-| Autos medidos | 48 |
+| Carros que pasaron en 6 calles | 58 |
+| Medidos | 48 |
 | Dentro del margen | 48 de 48 |
 | Error promedio y error máximo | 0,25 y 0,64 km/h (margen promedio de 1,93) |
 | Descartados / sin seguimiento | 3 / 7 |
 
-Cambiar 30 m por 15 m en el mismo video cambia la velocidad de un auto de 83,5 a 41,8 km/h (`exemplos/simulacao.distancia-errada.json`).
+Cambiar 30 m por 15 m en el mismo video hace que la velocidad de un carro pase de 83,5 a 41,8 km/h (`exemplos/simulacao.distancia-errada.json`).
 
-La simulación tiene condiciones más controladas que una calle real, con una distancia exacta, una cámara fija y luz de día. En
-tu calle, el error puede ser mayor.
+La simulación tiene condiciones más favorables que una calle real, con una distancia exacta, una cámara fija y luz de día. En tu calle el error puede ser mayor.
 
 **Video real.** En `car-detection.mp4`, de [intel-iot-devkit/sample-videos](https://github.com/intel-iot-devkit/sample-videos)
-(Intel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), el programa siguió a los 4 autos y calculó velocidades entre
-10 y 17 km/h. Son **estimaciones**. Como nadie midió la distancia en el lugar, supusimos una longitud de auto de 4,5 m ± 0,5 m.
-Recortamos el fragmento de `guia/assets/demo-real.mp4` y le agregamos nuestras marcas.
+(Intel, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), se siguió a los 4 carros y se obtuvieron velocidades de entre 10 y 17 km/h. Es una **estimación** porque nadie midió la distancia en el lugar y supusimos una longitud de carro de 4,5 m ± 0,5 m. Recortamos el fragmento de `guia/assets/demo-real.mp4` y le agregamos nuestras marcaciones.
 
 ```bash
 curl -LO https://github.com/intel-iot-devkit/sample-videos/raw/master/car-detection.mp4
 python -m velocidade.medir car-detection.mp4 --calibracao exemplos/real.calibracao.json --saida saida/real
 ```
 
-### Contar vehículos (línea, sentido, tamaño, informe)
+### Contar vehículos (línea, sentido, tamaño e informe)
 
 ```bash
 python -m velocidade.contar exemplos/simulacao.mp4 --calibracao exemplos/simulacao.calibracao.json --saida saida/contagem
 # 10 passagens: ida 5, volta 5; pequeno 9, grande 0, sem medida 1
 ```
 
-Usa la misma calibración y cuenta los vehículos que cruzan la `linha_contagem`. Si no se define, usa la línea intermedia entre
-A y B. Para cada paso registra la hora, el sentido (`ida` = de A a B), el tamaño y los km/h si el vehículo también cruzó ambas
-líneas. Los resultados se guardan en estos archivos y carpetas.
+La demostración con autobuses (la imagen de la guía) usa una calle simulada con 9 vehículos, 2 de ellos autobuses de 11 m, y un intervalo de 5 s. Se contaron 8 vehículos, se detectó correctamente el sentido de todos y los 2 autobuses quedaron marcados como `grande`. Se perdió el seguimiento del carro de 84 km/h.
 
-- `eventos.csv` contiene una fila por paso. `contagem.csv` contiene el total por intervalo (`intervalo_s`, 60 s por defecto), sentido y tamaño.
-- `recortes/` guarda una foto de hasta 160 px de cada paso, con la placa difuminada. La foto se borra después de `recortes_dias`.
-- `relatorio.html` muestra los totales, un gráfico a lo largo del tiempo y las fotos, con filtros por sentido y tamaño. Se abre sin internet.
+El programa usa la misma calibración y cuenta los vehículos que cruzan la `linha_contagem`. Si ese campo no está definido, usa la línea intermedia entre A y B. Registra la hora, el sentido (`ida` corresponde al trayecto de A a B) y el tamaño de cada vehículo. También registra los km/h si el vehículo cruzó las dos líneas. Genera los siguientes archivos y carpetas.
 
-El tamaño se calcula a partir de la longitud aparente del recuadro. Para convertirla a metros se usa el movimiento del propio
-vehículo (metros por fotograma ÷ píxeles por fotograma). El recuadro incluye la altura que se ve desde arriba, por lo que la
-medida supera la longitud real. En la calle simulada, un auto de 4,3 m da cerca de 8 m y un autobús de 11 m da cerca de 17 m.
-El umbral por defecto es `porte_limite_m: 12`. Ajústalo según el informe de tu calle. Cuando el vehículo no cruza las dos líneas,
-no se calculan los km/h y el tamaño queda como `sem medida`. Los campos nuevos de la calibración son opcionales e incluyen
-`linha_contagem`, `porte_limite_m`, `intervalo_s`, `recortes_dias` e `inicio` (hora de inicio de la grabación, para la columna `hora`).
+- `eventos.csv` contiene una fila por cada paso. `contagem.csv` contiene el total por intervalo (`intervalo_s`, 60 s de manera predeterminada), sentido y tamaño.
+- `recortes/` guarda una foto de hasta 160 px de cada paso con la placa difuminada y la borra después de `recortes_dias`.
+- `relatorio.html` muestra los totales, un gráfico a lo largo del tiempo y las fotos, con filtros por sentido y tamaño. Se abre sin conexión a internet.
+
+El tamaño se calcula a partir de la longitud aparente del recuadro, que se convierte a metros usando el propio movimiento del vehículo (metros por fotograma ÷ píxeles por fotograma). El recuadro también abarca la altura visible desde arriba, así que la medición supera la longitud real. En la calle simulada, un carro de 4,3 m da cerca de 8 m y un autobús de 11 m da cerca de 17 m. El umbral predeterminado es `porte_limite_m: 12`. Ajústalo según el informe de tu calle. Si el vehículo no cruza las dos líneas, se queda sin velocidad calculada y el tamaño figura como `sem medida`. Los nuevos campos de calibración son opcionales.
+`linha_contagem`, `porte_limite_m`, `intervalo_s`, `recortes_dias` e `inicio` (hora de inicio de la grabación, para la columna de hora).
 
 ### Detector opcional (desactivado)
 
-`velocidade/detector_yolo.py` acepta un archivo de pesos para detectar vehículos de noche, con lluvia o con tráfico intenso, o
-para distinguir entre autos, motos, camiones y autobuses (`--yolo peso.pt`). El detector no se probó en este proyecto, no viene
-instalado y el programa no descarga modelos. Revisa la licencia de `ultralytics` y la del archivo de pesos antes de usarlo.
+`velocidade/detector_yolo.py` acepta un archivo de pesos de detección para usar con lluvia, de noche, en tráfico denso o para distinguir entre carros, motos, camiones y autobuses (`--yolo peso.pt`). El detector no se probó aquí, no viene instalado y el proyecto no descarga ningún modelo. Revisa las licencias de `ultralytics` y de los pesos antes de usarlo.
 
 ### Pruebas
 
@@ -164,25 +142,21 @@ instalado y el programa no descarga modelos. Revisa la licencia de `ultralytics`
 pip install pytest && python -m pytest -q      # 23 testes, cerca de 1 minuto
 ```
 
-Las pruebas cubren la velocidad dentro del margen en ambos sentidos, una distancia incorrecta, una distancia estimada sin
-medir, autos juntos, el instante de cruce en una fracción de fotograma, el tiempo del video, una calibración imposible, la línea
-de comandos, el funcionamiento con el detector opcional desactivado y el conteo. Para el conteo se usa una calle simulada con 2
-autos y 2 autobuses, uno de cada tipo en cada sentido. Se verifican el total, el sentido, el tamaño, el informe, el borrado de
-los recortes y el difuminado de las placas.
+Las pruebas cubren la velocidad dentro del margen en ambos sentidos, la distancia incorrecta, la distancia estimada sin medir, los carros juntos, el cruce en una fracción de fotograma, el reloj del video, la calibración imposible, la línea de comandos y el funcionamiento con el detector opcional desactivado. La prueba de conteo usa una calle simulada con 2 carros y 2 autobuses, uno de cada tipo en cada sentido, y verifica el total, el sentido, el tamaño, el informe, el borrado del recorte y el difuminado de la placa.
 
 ## El proceso, de principio a fin
 
-Quién se encarga de cada paso → 🧠 tú · ⚙️ script · 🤖 Claude Code/Codex.
+🧠 Lo haces tú · ⚙️ Lo hace el script · 🤖 Lo hace Claude Code o Codex.
 
-1. 🧠 Graba la calle de día, con la cámara fija y sin cámara lenta.
-2. 🧠 Desde la acera, mide con una cinta métrica la distancia entre dos puntos que se vean en el video.
-3. ⚙️ Ejecuta `python -m velocidade.calibrar rua.mp4` y 🧠 marca las líneas e indica la distancia y su margen de error.
+1. 🧠 Graba la calle de día, con la cámara fija y sin usar cámara lenta.
+2. 🧠 Mide con una cinta métrica, por la acera, la distancia entre dos puntos que aparecen en el video.
+3. ⚙️ `python -m velocidade.calibrar rua.mp4` y 🧠 marca las líneas e indica la distancia y su margen de error.
 4. ⚙️ `python -m velocidade.medir rua.mp4 --calibracao calibracao.json --saida saida`
-5. ⚙️ Para el conteo, ejecuta `python -m velocidade.contar rua.mp4 --calibracao calibracao.json --saida saida` y 🧠 abre `relatorio.html`.
-6. 🧠 Mira `anotado.mp4` y verifica si los recuadros siguen a los autos. Compara el resultado con el de un auto que circule a una velocidad conocida.
-7. 🧠 Interpreta los valores de la hoja de cálculo teniendo en cuenta el margen de error, guarda la hoja y borra el video.
-8. 🤖 Si cambiaste el código, ejecuta `python -m pytest -q` y `python -m velocidade.provar`, y actualiza las cifras del README y de la guía.
+5. ⚙️ Para contar vehículos, ejecuta `python -m velocidade.contar rua.mp4 --calibracao calibracao.json --saida saida` y 🧠 abre `relatorio.html`.
+6. 🧠 Mira `anotado.mp4`. ¿Los recuadros siguen a los carros? Compara con un carro cuya velocidad conozcas.
+7. 🧠 Lee la hoja de cálculo teniendo en cuenta el margen de error, guárdala y borra el video.
+8. 🤖 Si cambió el código, ejecuta `python -m pytest -q` y `python -m velocidade.provar`, y actualiza las cifras del README y de la guía.
 
 ## Licencia
 
-El código se distribuye bajo la licencia [MIT](LICENSE). El video de Intel se distribuye bajo la licencia CC BY 4.0.
+Código bajo la licencia [MIT](LICENSE). El video de Intel está bajo la licencia CC BY 4.0.
