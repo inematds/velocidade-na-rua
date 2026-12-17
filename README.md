@@ -9,7 +9,9 @@
 O Velocidade na Rua é um programa gratuito que mostra a quantos km/h cada carro passou num vídeo de câmera parada. Serve para
 quem mora numa rua onde os carros correm e quer um número para mostrar. Você filma com o celular parado e mede com trena a
 distância entre dois pontos do chão; o programa conta o tempo de cada carro entre eles e entrega o vídeo anotado, uma planilha e
-um gráfico, sempre com a margem de erro. Não é radar oficial e não serve para multa.
+um gráfico, sempre com a margem de erro. Também conta os veículos numa linha, por sentido (ida e volta) e por porte (pequeno e
+grande), guarda uma foto pequena de cada passagem com a placa borrada e monta um relatório que abre no navegador. Não é radar
+oficial e não serve para multa.
 
 ## 📖 Guia de uso
 
@@ -28,7 +30,10 @@ Leia o repositório https://github.com/inematds/velocidade-na-rua (comece pelo R
 ## O que ele não faz
 
 - **Não é radar homologado e não serve para multa** nem como prova oficial. Use o número para pedir a medição oficial.
-- **Não lê placa e não identifica pessoa**, de propósito.
+- **Não lê placa e não identifica pessoa**, de propósito. A foto de cada passagem sai pequena, com a parte de baixo (a placa)
+  borrada, fica só no seu computador e é apagada sozinha depois de `recortes_dias` (7 por padrão).
+- **Não diz se é carro, moto, caminhão ou ônibus.** Separa só "pequeno" e "grande" pelo comprimento aparente. Separar por tipo
+  exige o detector YOLO opcional, que não vem instalado e não foi aprovado neste projeto.
 - **Não percebe distância errada.** Metade da distância dá metade da velocidade, sem nenhum aviso.
 - Não mede todos: noite, chuva, carro da cor do asfalto, trânsito parado e carro encoberto atrapalham.
 - A margem conta o erro da sua medida e da borda do carro. Ela não conta câmera que se mexe nem vídeo em câmera lenta.
@@ -118,19 +123,41 @@ curl -LO https://github.com/intel-iot-devkit/sample-videos/raw/master/car-detect
 python -m velocidade.medir car-detection.mp4 --calibracao exemplos/real.calibracao.json --saida saida/real
 ```
 
+### Contar veículos (linha, sentido, porte, relatório)
+
+```bash
+python -m velocidade.contar exemplos/simulacao.mp4 --calibracao exemplos/simulacao.calibracao.json --saida saida/contagem
+# 10 passagens: ida 5, volta 5; pequeno 9, grande 0, sem medida 1
+```
+
+Usa a mesma calibração e conta quem cruza a `linha_contagem` (sem ela, a linha do meio entre A e B). Para cada passagem anota
+hora, sentido ("ida" = de A para B), porte e km/h quando o veículo também cruzou as duas linhas. Gera:
+
+- `eventos.csv`: uma linha por passagem; `contagem.csv`: total por intervalo (`intervalo_s`, 60 s por padrão), por sentido e porte;
+- `recortes/`: foto de até 160 px de cada passagem, placa borrada, apagada depois de `recortes_dias`;
+- `relatorio.html`: totais, gráfico por tempo e as fotos, com filtro por sentido e porte. Abre sem internet.
+
+O porte vem do comprimento aparente da caixa, convertido em metros pelo próprio movimento do veículo (metros por quadro ÷
+pixels por quadro). A caixa inclui a altura vista de cima, por isso o número passa do comprimento real: na rua simulada, carro de
+4,3 m dá cerca de 8 m e ônibus de 11 m dá cerca de 17 m. O corte padrão é `porte_limite_m: 12`; ajuste olhando o relatório da sua
+rua. Sem km/h (o veículo não cruzou as duas linhas) o porte fica "sem medida". Campos novos da calibração, todos opcionais:
+`linha_contagem`, `porte_limite_m`, `intervalo_s`, `recortes_dias` e `inicio` (hora de início da gravação, para a coluna hora).
+
 ### Detector opcional (desligado)
 
-`velocidade/detector_yolo.py` aceita um peso de detecção para chuva, noite ou trânsito denso (`--yolo peso.pt`). Não foi testado
+`velocidade/detector_yolo.py` aceita um peso de detecção para chuva, noite, trânsito denso ou para separar carro, moto, caminhão e
+ônibus (`--yolo peso.pt`). Não foi testado
 aqui, não vem instalado e o projeto não baixa modelo. Confira a licença do `ultralytics` e do peso antes de usar.
 
 ### Testes
 
 ```bash
-pip install pytest && python -m pytest -q      # 18 testes, cerca de 1 minuto
+pip install pytest && python -m pytest -q      # 23 testes, cerca de 1 minuto
 ```
 
 Cobrem: velocidade dentro da margem nos dois sentidos, distância errada, medida chutada, carros juntos, cruzamento em fração de
-quadro, relógio do vídeo, calibração impossível, linha de comando e o detector opcional fora do caminho.
+quadro, relógio do vídeo, calibração impossível, linha de comando, o detector opcional fora do caminho e a contagem (rua
+simulada com 2 carros e 2 ônibus, um de cada em cada sentido: total, sentido, porte, relatório, recorte apagado e placa borrada).
 
 ## O processo, do início ao fim
 
@@ -140,9 +167,10 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex.
 2. 🧠 Meça com trena, pela calçada, a distância entre dois pontos que aparecem no vídeo.
 3. ⚙️ `python -m velocidade.calibrar rua.mp4` e 🧠 marque as linhas e informe a distância e o erro dela.
 4. ⚙️ `python -m velocidade.medir rua.mp4 --calibracao calibracao.json --saida saida`
-5. 🧠 Assista ao `anotado.mp4`: as caixas seguem os carros? Compare com um carro de velocidade conhecida.
-6. 🧠 Leia a planilha pela margem, guarde-a e apague o vídeo.
-7. 🤖 Mudou o código? `python -m pytest -q` e `python -m velocidade.provar`, e atualize os números do README e do guia.
+5. ⚙️ (contagem) `python -m velocidade.contar rua.mp4 --calibracao calibracao.json --saida saida` e 🧠 abra o `relatorio.html`.
+6. 🧠 Assista ao `anotado.mp4`: as caixas seguem os carros? Compare com um carro de velocidade conhecida.
+7. 🧠 Leia a planilha pela margem, guarde-a e apague o vídeo.
+8. 🤖 Mudou o código? `python -m pytest -q` e `python -m velocidade.provar`, e atualize os números do README e do guia.
 
 ## Licença
 

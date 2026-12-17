@@ -36,6 +36,12 @@ class Calibracao:
     limiar: float = 32.0  # quanto o pixel precisa mudar para contar como carro; suba se a câmera muda de brilho
     sombra: float = 0.5  # 0 a 1; desça se a sombra escura estiver entrando na caixa do carro
     contato: str = "baixo"  # ponto seguido: "baixo" (borda de baixo do carro), "cima", "esquerda" ou "direita"
+    # contagem (velocidade/contar.py)
+    linha_contagem: tuple | None = None  # sem ela, conta no meio entre A e B
+    porte_limite_m: float = 12.0  # comprimento aparente (a caixa inclui a altura do veículo) acima disso = "grande"
+    intervalo_s: float = 60.0  # largura de cada intervalo no total por tempo
+    recortes_dias: int = 7  # fotos de cada passagem são apagadas depois disso
+    inicio: str | None = None  # hora de início da gravação, ISO (2026-12-16T08:00:00); sem ela, segundos do vídeo
 
     @classmethod
     def de_json(cls, caminho):
@@ -57,7 +63,9 @@ class Calibracao:
             raise ErroCalibracao("erro_distancia_m precisa ser zero ou mais, e menor que a distância")
         if self.contato not in ("baixo", "cima", "esquerda", "direita"):
             raise ErroCalibracao("contato precisa ser baixo, cima, esquerda ou direita")
-        for nome in ("linha_a", "linha_b"):
+        if self.porte_limite_m <= 0 or self.intervalo_s <= 0 or self.recortes_dias < 0:
+            raise ErroCalibracao("porte_limite_m e intervalo_s precisam ser maiores que zero; recortes_dias, zero ou mais")
+        for nome in ("linha_a", "linha_b") + (("linha_contagem",) if self.linha_contagem else ()):
             p, q = getattr(self, nome)
             if not all(0 <= v <= 1 for v in (*p, *q)):
                 raise ErroCalibracao(f"{nome}: use fração do quadro, de 0 a 1")

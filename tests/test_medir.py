@@ -124,3 +124,63 @@ def test_tempo_vem_do_relogio_do_video():
     assert instante(tempos, 10.5) == pytest.approx(0.7)
     r = calcular((10, 5), (40, 5), 30, Calibracao(**CAL), tempos)  # 12 m em 2 s
     assert r["kmh"] == pytest.approx(21.6)
+
+
+# ---- contagem (velocidade/contar.py) ----
+import os
+import time
+
+from velocidade.contar import apagar_antigos, borra_placa, contar, main as contar_main
+
+
+@pytest.fixture(scope="module")
+def contagem(tmp_path_factory):
+    """Dois carros e dois ônibus, um de cada em cada sentido: a contagem verdadeira é conhecida."""
+    pasta = tmp_path_factory.mktemp("cont")
+    carros = [Carro(1.5, 40, -2.0, True, (60, 60, 200)),
+              Carro(4, 50, 2.0, False, (225, 225, 225), comprimento=11, largura=2.5, altura=3.2),
+              Carro(8, 55, -2.0, True, (60, 160, 210), comprimento=11, largura=2.5, altura=3.2),
+              Carro(15, 60, 2.0, False, (60, 160, 210))]
+    cal, _ = gerar(pasta / "v.mp4", carros, duracao=21)
+    ev, it, info = contar(pasta / "v.mp4", Calibracao(**cal, intervalo_s=5), pasta / "s")
+    return ev, it, pasta / "s"
+
+
+def test_conta_por_sentido_e_porte(contagem):
+    ev, it, _ = contagem
+    assert len(ev) == 4
+    assert sorted((e["sentido"], e["porte"]) for e in ev) == [("ida", "grande"), ("ida", "pequeno"),
+                                                              ("volta", "grande"), ("volta", "pequeno")]
+    assert all(e["kmh"] != "" for e in ev)
+    assert sum(i["total"] for i in it) == 4 and sum(i["ida"] for i in it) == 2
+
+
+def test_relatorio_e_recortes(contagem):
+    ev, _, pasta = contagem
+    html = (pasta / "relatorio.html").read_text(encoding="utf-8")
+    assert "Contagem" in html and '"sentido": "ida"' in html and "http" not in html.split("<script>")[1]
+    assert all((pasta / e["recorte"]).exists() for e in ev)
+    assert len((pasta / "eventos.csv").read_text().splitlines()) == 5 and (pasta / "contagem.csv").exists()
+
+
+def test_recorte_antigo_e_apagado(tmp_path):
+    velho, novo = tmp_path / "a.jpg", tmp_path / "b.jpg"
+    velho.write_bytes(b"x"), novo.write_bytes(b"x")
+    os.utime(velho, (time.time() - 8 * 86400,) * 2)
+    assert apagar_antigos(tmp_path, 7) == 1
+    assert not velho.exists() and novo.exists()
+
+
+def test_placa_borrada():
+    import numpy as np
+    im = np.zeros((80, 160, 3), np.uint8)
+    im[60:70, 40:120] = 255  # "placa": borda nítida
+    antes = np.abs(np.diff(im[:, :, 0].astype(int), axis=1)).max()
+    depois = np.abs(np.diff(borra_placa(im.copy())[40:, :, 0].astype(int), axis=1)).max()
+    assert depois < antes / 2
+
+
+def test_contagem_recusa_calibracao_ruim(tmp_path, capsys):
+    p = tmp_path / "c.json"
+    p.write_text(json.dumps({**CAL, "porte_limite_m": 0}))
+    assert contar_main(["x.mp4", "--calibracao", str(p)]) == 2

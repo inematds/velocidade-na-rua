@@ -12,6 +12,7 @@ vídeo ──> o que se mexeu (fundo) ──> trilha de cada carro ──> cruzo
 calibração (linhas + metros + erro) ───────────────────────────────┐
                                      tempo no relógio do vídeo ──> km/h ± margem ──> vídeo · CSV · gráfico
                                      caminho estranho ──> descartado
+                                     cruzou a linha de contagem ──> evento (hora, sentido, porte, foto borrada) ──> relatório
 rua simulada com velocidade conhecida ──> mesma medição ──> compara com a verdade
 ```
 
@@ -26,11 +27,12 @@ rua simulada com velocidade conhecida ──> mesma medição ──> compara co
 velocidade-na-rua/
 ├── velocidade/
 │   ├── medir.py          # detectar, seguir, cruzar, calcular, anotar; linha de comando
+│   ├── contar.py         # linha de contagem, sentido, porte, eventos, recortes, relatorio.html
 │   ├── calibrar.py       # página para marcar as linhas com o mouse
 │   ├── simular.py        # rua 3D com gabarito
 │   ├── provar.py         # sorteia ruas e compara com a verdade
 │   └── detector_yolo.py  # detector opcional, desligado
-├── tests/test_medir.py   # 18 testes
+├── tests/test_medir.py   # 23 testes
 ├── exemplos/             # calibrações, gabarito e o resultado da prova
 └── requirements.txt
 ```
@@ -98,6 +100,22 @@ Crie tests/test_medir.py. Inclua: três carros simulados dentro da margem; metad
 
 Conferência: `python -m pytest -q` → `18 passed`. `python -m velocidade.provar` → `"medidos"` igual a `"dentro_da_margem"`.
 
+### Passo 5b: contar e registrar (🤖)
+
+Prompt para o Claude Code ou Codex:
+
+```text
+Crie velocidade/contar.py que usa o medir() com um callback por quadro: quando uma trilha cruza a linha de contagem (ou a do
+meio entre A e B), anote o quadro, o sentido (ida = de A para B, pelo lado da linha A em que a trilha começou e terminou), a
+altura da caixa e um recorte de até 160 px com a metade de baixo borrada. No fim, junte com as velocidades medidas: comprimento
+aparente = altura da caixa × (m por quadro ÷ px por quadro); acima de porte_limite_m é "grande". Grave eventos.csv,
+contagem.csv por intervalo e um relatorio.html sem internet, com filtro por sentido e porte. Apague recortes com mais de
+recortes_dias. Teste numa rua simulada com 2 carros e 2 ônibus, um de cada em cada sentido.
+```
+
+Cuidado ao montar o teste: veículo da cor do asfalto some no fundo, e dois veículos passando juntos viram uma mancha só. Use
+cores claras e espace as entradas.
+
 ### Passo 6: a sua rua (🧠)
 
 Grave com a câmera parada, meça com trena pela calçada, calibre, meça. Peça para alguém passar numa velocidade constante e
@@ -120,4 +138,4 @@ Os erros que apareceram na construção estão em [`FALHAS.md`](FALHAS.md).
 
 ## 7. Próximos passos
 
-Rua vista de lado (`contato`), outro detector (`--yolo`, com a licença conferida), ou medir bicicletas com `area_min` menor.
+Separar carro, moto, caminhão e ônibus (só com o detector YOLO, depois de aprovado e com a licença conferida), rua vista de lado (`contato`), outro detector (`--yolo`, com a licença conferida), ou medir bicicletas com `area_min` menor.
