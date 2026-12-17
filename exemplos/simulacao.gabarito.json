@@ -1,0 +1,52 @@
+[
+  {
+    "entra_s": 1.5,
+    "kmh": 38,
+    "sentido": "A→B"
+  },
+  {
+    "entra_s": 3.0,
+    "kmh": 52,
+    "sentido": "B→A"
+  },
+  {
+    "entra_s": 6.5,
+    "kmh": 61,
+    "sentido": "A→B"
+  },
+  {
+    "entra_s": 8.5,
+    "kmh": 33,
+    "sentido": "B→A"
+  },
+  {
+    "entra_s": 12.5,
+    "kmh": 47,
+    "sentido": "A→B"
+  },
+  {
+    "entra_s": 15.0,
+    "kmh": 72,
+    "sentido": "B→A"
+  },
+  {
+    "entra_s": 17.5,
+    "kmh": 84,
+    "sentido": "A→B"
+  },
+  {
+    "entra_s": 20.0,
+    "kmh": 44,
+    "sentido": "B→A"
+  },
+  {
+    "entra_s": 22.5,
+    "kmh": 56,
+    "sentido": "A→B"
+  },
+  {
+    "entra_s": 25.5,
+    "kmh": 29,
+    "sentido": "B→A"
+  }
+]

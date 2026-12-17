@@ -1,0 +1,26 @@
+{
+  "linha_a": [
+    [
+      0.41222,
+      0.30032
+    ],
+    [
+      0.58778,
+      0.30032
+    ]
+  ],
+  "linha_b": [
+    [
+      0.27171,
+      0.66575
+    ],
+    [
+      0.72829,
+      0.66575
+    ]
+  ],
+  "distancia_m": 15.0,
+  "erro_distancia_m": 0.15,
+  "limite_kmh": 50,
+  "origem_distancia": "errada de proposito: metade da distancia real"
+}

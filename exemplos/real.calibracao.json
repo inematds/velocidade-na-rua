@@ -1,0 +1,28 @@
+{
+  "linha_a": [
+    [
+      0.05,
+      0.148
+    ],
+    [
+      0.95,
+      0.148
+    ]
+  ],
+  "linha_b": [
+    [
+      0.05,
+      0.738
+    ],
+    [
+      0.95,
+      0.738
+    ]
+  ],
+  "distancia_m": 4.5,
+  "erro_distancia_m": 0.5,
+  "area_min": 0.006,
+  "origem_distancia": "estimativa: um comprimento de carro médio, ninguém mediu no local",
+  "limiar": 120,
+  "sombra": 0.3
+}
