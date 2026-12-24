@@ -35,6 +35,26 @@ Lee el repositorio https://github.com/inematds/velocidade-na-rua (empieza por el
 
 **Privacidad (LGPD).** Las placas y los rostros pueden identificar a una persona y son datos personales. Apunta la cámara al asfalto, guarda la hoja de cálculo, borra el video y evita publicar imágenes con placas legibles. Estas son precauciones generales y no constituyen asesoría legal.
 
+## Qué incluye el kit
+
+Este kit te ayuda a estimar la velocidad de los carros de tu calle, con el margen de error, a partir de un video de cámara fija y de una medida tomada en el suelo. Para eso, recibes lo siguiente:
+
+**Qué hace el programa**
+
+- **[Página para marcar las líneas](velocidade/calibrar.py)**: abre un cuadro de tu video para que hagas clic en las dos líneas e indiques la distancia y el error de la medida.
+- **[Medidor de velocidad](velocidade/medir.py)**: calcula los km/h de los carros que logra seguir entre las líneas y genera un video anotado, una hoja de cálculo y una gráfica, con el margen.
+- **[Contador de vehículos](velocidade/contar.py)**: cuenta los vehículos que cruzan una línea, por sentido y tamaño, y arma un informe con fotos pequeñas, difuminadas en la parte de abajo.
+- **[Calle simulada](velocidade/simular.py)**: crea un video de una calle dibujada, con diez carros de velocidad conocida, para que pruebes el medidor antes de grabar.
+- **[Prueba de precisión](velocidade/provar.py)**: genera calles simuladas al azar, mide los carros y compara cada resultado con la velocidad real.
+
+**Qué viene incluido**
+
+- **[Paso a paso para construirlo](PLAYBOOK.es.md)**: enseña a armar el programa desde cero, con prompts (pedidos listos para tu IA) y verificaciones a lo largo de las etapas.
+- **[Ejemplos de calibración](exemplos)**: muestra fichas listas con líneas y distancia: la calle simulada, un video real estimado y una distancia equivocada a propósito.
+- **[Resultado de la prueba](exemplos/prova.json)**: trae las cifras ya medidas en seis calles simuladas: 48 de 58 carros medidos, todos dentro del margen de error.
+- **[Pruebas automáticas](tests/test_medir.py)**: verifican si el cálculo, el margen, el conteo y el difuminado de las fotos siguen correctos después de un cambio en el programa.
+- **[Conexión para detector de IA](velocidade/detector_yolo.py)**: permite conectar al medidor un detector de vehículos por IA, instalado por ti; es opcional y no se probó aquí.
+
 ---
 
 ## Instalación técnica

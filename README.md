@@ -43,6 +43,26 @@ Leia o repositório https://github.com/inematds/velocidade-na-rua (comece pelo R
 **Privacidade (LGPD).** Placa e rosto podem identificar alguém e são dados pessoais. Aponte para o asfalto, guarde a planilha,
 apague o vídeo e não publique imagem com placa legível. Isto é um cuidado geral, não orientação jurídica.
 
+## O que vem no kit
+
+Este kit serve para você estimar a velocidade dos carros da sua rua, com a margem de erro, a partir de um vídeo de câmera parada e de uma medida feita no chão. Para isso, você recebe:
+
+**O que o programa faz**
+
+- **[Página para marcar as linhas](velocidade/calibrar.py)**: abre um quadro do seu vídeo para você clicar nas duas linhas e informar a distância e o erro da medida.
+- **[Medidor de velocidade](velocidade/medir.py)**: calcula os km/h dos carros que consegue seguir entre as linhas e gera vídeo anotado, planilha e gráfico, com a margem.
+- **[Contador de veículos](velocidade/contar.py)**: conta quem cruza uma linha, por sentido e porte, e monta um relatório com fotos pequenas, borradas na parte de baixo.
+- **[Rua simulada](velocidade/simular.py)**: cria um vídeo de rua desenhada, com dez carros de velocidade conhecida, para você testar o medidor antes de filmar.
+- **[Prova de acerto](velocidade/provar.py)**: sorteia ruas simuladas, mede os carros e compara cada resultado com a velocidade verdadeira.
+
+**O que vem junto**
+
+- **[Passo a passo para construir](PLAYBOOK.md)**: ensina a montar o programa do zero, com prompts (pedidos prontos para a sua IA) e conferências ao longo das etapas.
+- **[Exemplos de calibração](exemplos)**: mostra fichas prontas com linhas e distância: a rua simulada, um vídeo real estimado e uma distância errada de propósito.
+- **[Resultado da prova](exemplos/prova.json)**: traz os números já medidos em seis ruas simuladas: 48 de 58 carros medidos, todos dentro da margem de erro.
+- **[Testes automáticos](tests/test_medir.py)**: confere se a conta, a margem, a contagem e o borrão das fotos continuam certos depois de uma mudança no programa.
+- **[Encaixe para detector de IA](velocidade/detector_yolo.py)**: permite ligar ao medidor um detector de veículos por IA, instalado por você; é opcional e não foi testado aqui.
+
 ---
 
 ## Instalação técnica

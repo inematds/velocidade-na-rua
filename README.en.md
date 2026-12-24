@@ -35,6 +35,26 @@ Read the repository at https://github.com/inematds/velocidade-na-rua (start with
 
 **Privacy (LGPD).** License plates and faces can identify people and are personal data. Aim the camera at the road, keep the spreadsheet, delete the video, and avoid publishing images with readable plates. This is a general precaution and does not constitute legal advice.
 
+## What’s in the kit
+
+This kit helps you estimate the speed of the cars on your street, with the margin of error, from a video shot with a still camera and a measurement taken on the ground. Here’s what you get:
+
+**What the program does**
+
+- **[Page for marking the lines](velocidade/calibrar.py)**: opens a frame from your video so you can click the two lines and enter the distance and the measurement error.
+- **[Speed meter](velocidade/medir.py)**: calculates the km/h of the cars it can track between the lines and produces an annotated video, a spreadsheet, and a chart, with the margin of error.
+- **[Vehicle counter](velocidade/contar.py)**: counts the vehicles that cross a line, by direction and size, and builds a report with small photos, blurred at the bottom.
+- **[Simulated street](velocidade/simular.py)**: creates a video of a drawn street, with ten cars of known speed, so you can test the speed meter before filming.
+- **[Accuracy test](velocidade/provar.py)**: generates random simulated streets, measures the cars, and compares each result with the actual speed.
+
+**What comes with it**
+
+- **[Step-by-step build guide](PLAYBOOK.en.md)**: teaches you to build the program from scratch, with prompts (ready-made requests for your AI) and checks along the way.
+- **[Calibration examples](exemplos)**: shows ready-made files with lines and distance: the simulated street, a real video with an estimated distance, and a distance that is wrong on purpose.
+- **[Test results](exemplos/prova.json)**: provides the numbers already measured on six simulated streets: 48 of 58 cars measured, all within the margin of error.
+- **[Automated tests](tests/test_medir.py)**: check that the calculation, the margin of error, the count, and the photo blurring are still correct after a change to the program.
+- **[Slot for an AI detector](velocidade/detector_yolo.py)**: lets you connect an AI vehicle detector, installed by you, to the speed meter; it is optional and was not tested here.
+
 ---
 
 ## Technical installation
