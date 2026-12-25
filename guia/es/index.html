@@ -505,6 +505,27 @@
 <div class="bloco"><h3>Un informe que se abre en el navegador</h3><ul class="lista sim"><li><div><strong>Total por sentido y por intervalo.</strong><span>La hoja de cálculo registra la hora, el sentido y el tamaño de cada vehículo al pasar, además de los km/h si cruzó las dos líneas.</span></div></li><li><div><strong>Una foto pequeña de cada vehículo al pasar.</strong><span>La mitad inferior de la foto, donde suele estar la placa, queda difuminada. La foto se queda en tu computadora y se borra automáticamente después de 7 días.</span></div></li><li><div><strong>Clasificación por tamaño aparente.</strong><span>El programa clasifica los vehículos como pequeños o grandes. Distinguir entre motos, carros, camiones y autobuses requiere un detector de IA opcional que se instala por separado.</span></div></li></ul><p class="medido">En la calle simulada pasaron 9 vehículos. El programa contó 8 en el sentido correcto, marcó como grandes a los 2 autobuses y perdió de vista a 1.</p></div>
 </div>
 </div></section>
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratis, y medir los carros no tiene cobro por uso. Necesitas tener celular, soporte firme, cinta métrica y computadora. Solo pagas la suscripción de Claude Code o de Codex si quieres la ayuda de la IA; consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Explica el proyecto, lo instala con tu autorización y te ayuda a medir y a leer el resultado. Esto consume el límite de tu plan. Es opcional.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>Abre la página para que marques las líneas, mide la velocidad, cuenta los vehículos y arma video, hoja de cálculo, gráfico e informe. Funciona en tu computadora, sin gastar IA.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Pedirle a la IA que explique, instale y te acompañe (opcional)</td><td data-l="Quién lo hace">🧠 Claude Code o Codex</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Probar en la calle simulada</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Grabar la calle y medir la distancia con cinta métrica</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Marcar las dos líneas e indicar la distancia</td><td data-l="Quién lo hace">🙋 tú, en la página que abre el programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Medir la velocidad, con el margen de error</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Contar los vehículos y armar el informe (opcional)</td><td data-l="Quién lo hace">⚙️ programa</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Usar un detector de IA en tu computadora (opcional, no probado)</td><td data-l="Quién lo hace">🧠 detector que tú instalas</td><td data-l="Qué gasta">no consume tu plan</td><td data-l="Dónde se cambia el modelo"><code>--yolo</code></td></tr>
+</table></div>
+<p class="cu-n">El detector opcional no viene en el kit: revisa la licencia del paquete <code>ultralytics</code> y del archivo de detección antes de usarlo.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>Qué necesitas y cuáles son los límites del programa</h2>

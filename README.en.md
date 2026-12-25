@@ -35,6 +35,13 @@ Read the repository at https://github.com/inematds/velocidade-na-rua (start with
 
 **Privacy (LGPD).** License plates and faces can identify people and are personal data. Aim the camera at the road, keep the spreadsheet, delete the video, and avoid publishing images with readable plates. This is a general precaution and does not constitute legal advice.
 
+## How much it costs
+
+The guide and the kit are free, and there is no per-use charge for measuring cars. You need a phone, a stable mount, a tape measure, and a computer. You only pay for a Claude Code or Codex subscription if you want the AI's help; check the price on the official website.
+
+- **🧠 AI:** Explains the project, installs it with your approval, and helps you measure and read the results. This uses up your plan's limit. It's optional.
+- **⚙️ Software, no AI:** Opens the page where you mark the lines, measures the speed, counts the vehicles, and puts together the video, spreadsheet, chart, and report. It runs on your computer and uses no AI.
+
 ## What’s in the kit
 
 This kit helps you estimate the speed of the cars on your street, with the margin of error, from a video shot with a still camera and a measurement taken on the ground. Here’s what you get:

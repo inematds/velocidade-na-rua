@@ -35,6 +35,13 @@ Lee el repositorio https://github.com/inematds/velocidade-na-rua (empieza por el
 
 **Privacidad (LGPD).** Las placas y los rostros pueden identificar a una persona y son datos personales. Apunta la cámara al asfalto, guarda la hoja de cálculo, borra el video y evita publicar imágenes con placas legibles. Estas son precauciones generales y no constituyen asesoría legal.
 
+## Cuánto cuesta
+
+La guía y el kit son gratis, y medir los carros no tiene cobro por uso. Necesitas tener celular, soporte firme, cinta métrica y computadora. Solo pagas la suscripción de Claude Code o de Codex si quieres la ayuda de la IA; consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Explica el proyecto, lo instala con tu autorización y te ayuda a medir y a leer el resultado. Esto consume el límite de tu plan. Es opcional.
+- **⚙️ Programa, sin IA:** Abre la página para que marques las líneas, mide la velocidad, cuenta los vehículos y arma video, hoja de cálculo, gráfico e informe. Funciona en tu computadora, sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a estimar la velocidad de los carros de tu calle, con el margen de error, a partir de un video de cámara fija y de una medida tomada en el suelo. Para eso, recibes lo siguiente:

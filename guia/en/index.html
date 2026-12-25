@@ -505,6 +505,27 @@
 <div class="bloco"><h3>A report that opens in your browser</h3><ul class="lista sim"><li><div><strong>Totals by direction and time interval.</strong><span>A spreadsheet lists the time, direction, and size of each vehicle that passes, plus its speed in km/h if it also crossed both lines.</span></div></li><li><div><strong>A small snapshot of each vehicle that passes.</strong><span>The bottom half of the image, where the license plate usually appears, is blurred. The image stays on your computer and is automatically deleted after 7 days.</span></div></li><li><div><strong>Vehicles are grouped by size.</strong><span>The program uses how large the vehicle appears. Identifying motorcycles, cars, trucks, or buses requires an optional AI detector that you install separately.</span></div></li></ul><p class="medido">On the simulated street, 9 vehicles passed. The program counted 8 in the correct direction, marked both of the 2 buses as large, and missed 1 vehicle.</p></div>
 </div>
 </div></section>
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">How much it costs</p>
+<h2>What’s free and what uses AI</h2>
+<p class="sub">The guide and the kit are free, and there is no per-use charge for measuring cars. You need a phone, a stable mount, a tape measure, and a computer. You only pay for a Claude Code or Codex subscription if you want the AI's help; check the price on the official website.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 AI</h3><p>Explains the project, installs it with your approval, and helps you measure and read the results. This uses up your plan's limit. It's optional.</p></div>
+<div class="cu-c"><h3>⚙️ Software, no AI</h3><p>Opens the page where you mark the lines, measures the speed, counts the vehicles, and puts together the video, spreadsheet, chart, and report. It runs on your computer and uses no AI.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Step</th><th>Who does it</th><th>What it uses</th><th>Where to change the model</th></tr>
+<tr><td data-l="Step">Ask the AI to explain, install, and guide you (optional)</td><td data-l="Who does it">🧠 Claude Code or Codex</td><td data-l="What it uses">your plan's limit</td><td data-l="Where to change the model">the model in your open session</td></tr>
+<tr><td data-l="Step">Test on the simulated street</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Record the street and measure the distance with a tape measure</td><td data-l="Who does it">🙋 you</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Mark the two lines and enter the distance</td><td data-l="Who does it">🙋 you, on the page the program creates</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Measure the speed, with the margin of error</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Count the vehicles and put together the report (optional)</td><td data-l="Who does it">⚙️ program</td><td data-l="What it uses">nothing</td><td data-l="Where to change the model">no model used</td></tr>
+<tr><td data-l="Step">Use an AI detector on your computer (optional, not tested)</td><td data-l="Who does it">🧠 detector you install</td><td data-l="What it uses">doesn't use your plan</td><td data-l="Where to change the model"><code>--yolo</code></td></tr>
+</table></div>
+<p class="cu-n">The optional detector is not included in the kit: check the license for the <code>ultralytics</code> package and the detection file before using it.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Before you install</p>
 <h2>What you need and what the program can do</h2>
